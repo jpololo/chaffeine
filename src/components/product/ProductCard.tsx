@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AddToCartControls } from "@/components/product/AddToCartControls";
 import type { Product } from "@/lib/types";
 
 interface ProductCardProps {
@@ -23,19 +24,20 @@ export function ProductCard({ product, index }: ProductCardProps) {
           />
         </div>
       )}
-      <div className="p-6">
-        <h3 className="text-lg font-medium tracking-tight">{product.name}</h3>
+      <div className="p-4 sm:p-6">
+        <h3 className="text-base font-medium tracking-tight sm:text-lg">{product.name}</h3>
         {product.priceLabel && (
           <p className="mt-2 text-xs tracking-widest text-[var(--collection-accent)] uppercase">
             {product.priceLabel}
           </p>
         )}
-        <p className="mt-2 text-sm leading-relaxed text-white/60">{product.description}</p>
+        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-white/60">{product.description}</p>
         {product.featured && (
           <span className="mt-4 inline-block text-[10px] tracking-[0.25em] text-[var(--collection-accent)] uppercase">
             Destacado
           </span>
         )}
+        <AddToCartControls product={product} />
       </div>
     </article>
   );

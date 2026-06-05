@@ -6,9 +6,28 @@
   --collection-primary: #6b21a8;
   --collection-accent: #c084fc;
   --collection-bg: #0f0518;
+  --header-height: 4.5rem;
   --font-sans: var(--font-roboto), system-ui, sans-serif;
   --font-display: var(--font-lovelo), var(--font-oswald), system-ui, sans-serif;
   --font-heading: var(--font-oswald), system-ui, sans-serif;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.page-top {
+  padding-top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 1rem);
+}
+
+@media (min-width: 768px) {
+  .page-top {
+    padding-top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 1.5rem);
+  }
 }
 
 @theme inline {
